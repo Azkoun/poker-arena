@@ -1,11 +1,10 @@
 import random
 
-def deal_hand(deck):
+def deal_cards(deck, count):
     hand = []
-    card1 = deck.pop()
-    card2 = deck.pop()
-    hand.append(card1)
-    hand.append(card2)
+    for i in range(count):
+        card = deck.pop()
+        hand.append(card)
     return hand
 
 suits = ["s", "h", "d", "c"]
@@ -20,9 +19,14 @@ random.shuffle(deck)
 
 
 
-player1 = deal_hand(deck)
-player2 = deal_hand(deck)
+player1 = deal_cards(deck, 2)
+player2 = deal_cards(deck, 2)
+board = deal_cards(deck, 5)
 
 print(player1)
 print(player2)
+print(board)
 print(len(deck))
+
+for card in board:
+    print(f"rank {card[0]} suit {card[1]} strength {ranks.index(card[0])}")
